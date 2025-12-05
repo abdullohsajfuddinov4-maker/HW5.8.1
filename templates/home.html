@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+{% for i in markaz %}
+    <img src="{{ i.image.url }}" alt="{{ i.name }}">
+    <br>
+    <a href="{%   url 'prof' %}"> {{ i.name }}</a><br>
+
+
+{% endfor %}
+</body>
+</html>
