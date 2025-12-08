@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ markaz.name }} — направления</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; color: #333; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; padding: 30px 0; }
+    h1 { color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+    .btn {
+      display: inline-block; padding: 12px 24px; margin: 10px 5px;
+      border-radius: 8px; font-weight: 500; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn-home { background: #4CAF50; color: white; }
+    .btn-home:hover { background: #45a049; }
+    .btn-back { background: #2196F3; color: white; }
+    .btn-back:hover { background: #1976D2; }
+
+    .sohas-list { margin-top: 30px; }
+    .soha-item {
+      background: white; margin: 15px 0; padding: 20px;
+      border-left: 4px solid #4CAF50; border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .soha-item:hover {
+      border-color: #45a049; transform: translateX(5px);
+    }
+    .soha-link {
+      font-size: 1.1rem; font-weight: 500; color: #1a1a1a; text-decoration: none;
+    }
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Направления в центре «{{ markaz.name }}»</h1>
+      <a href="{% url 'home' %}" class="btn btn-home">На главную</a>
+      <a href="#" onclick="window.history.back(); return false;" class="btn btn-back">Назад</a>
+    </header>
+
+    <div class="sohas-list">
+      {% for soha in sohas %}
+        <div class="soha-item">
+          <a href="{% url 'clas' soha.pk %}" class="soha-link">
+            {{ soha.name }} ({{ soha.prof }})
+          </a>
+        </div>
+      {% empty %}
+        <p>Нет доступных направлений</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

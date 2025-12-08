@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Класс {{ sinif.name }}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; color: #333; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; padding: 30px 0; }
+    h1 { color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+    .btn {
+      display: inline-block; padding: 12px 24px; margin: 10px 5px;
+      border-radius: 8px; font-weight: 500; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn-home { background: #4CAF50; color: white; }
+    .btn-home:hover { background: #45a049; }
+    .btn-back { background: #2196F3; color: white; }
+    .btn-back:hover { background: #1976D2; }
+
+
+    .full-details {
+      background: white; border-radius: 16px; padding: 30px;
+      margin-top: 30px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+    .full-title {
+      font-size: 1.8rem; color: #2c3e50; margin-bottom: 25px;
+      border-bottom: 3px solid #3498db; padding-bottom: 10px;
+    }
+    dl {
+      display: grid; grid-template-columns: 180px 1fr; gap: 15px 20px; line-height: 1.7;
+    }
+    dt {
+      font-weight: 600; color: #2980b9;
+    }
+    dd {
+      margin: 0; color: #34495e;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+      dl { grid-template-columns: 140px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Информация о классе</h1>
+      <a href="{% url 'home' %}" class="btn btn-home">На главную</a>
+      <a href="#" onclick="window.history.back(); return false;" class="btn btn-back">Назад</a>
+    </header>
+
+    <div class="full-details">
+      <h2 class="full-title">{{ sinif.name }}</h2>
+
+      <dl>
+        <dt>Центр:</dt>
+        <dd><a href="{% url 'prof' sinif.markaz.pk %}">{{ sinif.markaz.name }}</a></dd>
+
+        <dt>Направление:</dt>
+        <dd><a href="{% url 'clas' sinif.soha.pk %}">{{ sinif.soha.name }} ({{ sinif.soha.prof }})</a></dd>
+
+        <dt>Преподаватель:</dt>
+        <dd>{{ sinif.ustoz }}</dd>
+
+        <dt>Город/филиал:</dt>
+        <dd>{{ sinif.shahar.shahaar_name }} ({{ sinif.shahar.filial }})</dd>
+
+        <dt>Время занятий:</dt>
+        <dd>{{ sinif.vaqt|time:"H:i" }}</dd>
+
+        <dt>Стоимость:</dt>
+        <dd>{{ sinif.price }} ₽</dd>
+
+        <dt>Дата создания:</dt>
+        <dd>{{ sinif.create_at|date:"d.m.Y" }}</dd>
+      </dl>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,8 +1,9 @@
 from django.urls import path
-from .views import home,prof
+from . import views
 
 urlpatterns = [
-    path('',home,name='home'),
-    path('prof/',prof,name='prof')
-
+    path('', views.home, name='home'),
+    path('prof/<int:pk>/', views.prof, name='prof'),
+    path('clas/<int:pk>/', views.clas, name='clas'),
+    path('full/<int:pk>/', views.full, name='full'),
 ]

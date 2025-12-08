@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ soha.name }} — классы</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    h1 {
+      color: white;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      margin: 10px 5px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-home {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .btn-home:hover {
+      background: #45a049;
+    }
+
+    .btn-back {
+      background: #2196F3;
+      color: white;
+    }
+
+    .btn-back:hover {
+      background: #1976D2;
+    }
+
+    .sinifs-list {
+      margin-top: 30px;
+    }
+
+    .sinif-item {
+      background: white;
+      margin: 15px 0;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+
+    .sinif-item:hover {
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      transform: scale(1.02);
+    }
+
+    .sinif-info {
+      flex: 1;
+      margin-right: 20px;
+    }
+
+    .sinif-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    .sinif-details {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .sinif-link {
+      display: block;
+      padding: 12px 16px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    .sinif-link:hover {
+      background: #2980b9;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+
+      .sinif-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .sinif-info {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+
+      .sinif-link {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Классы по направлению «{{ soha.name }}»</h1>
+
+      <!-- Кнопки навигации -->
+      <a href="{% url 'home' %}" class="btn btn-home">На главную</a>
+      <a href="#" onclick="window.history.back(); return false;" class="btn btn-back">Назад</a>
+    </header>
+
+    <div class="sinifs-list">
+      {% for sinif in sinifs %}
+        <div class="sinif-item">
+          <div class="sinif-info">
+            <div class="sinif-name">{{ sinif.name }}</div>
+            <div class="sinif-details">
+              <strong>Преподаватель:</strong> {{ sinif.ustoz }}<br>
+              <strong>Время:</strong> {{ sinif.vaqt|time:"H:i" }}<br>
+              <strong>Стоимость:</strong> {{ sinif.price }} ₽
+            </div>
+          </div>
+
+          <!-- Кнопка перехода к полной информации -->
+          <a href="{% url 'full' sinif.pk %}" class="sinif-link">Подробнее</a>
+        </div>
+      {% empty %}
+        <p style="text-align: center; color: #7f8c8d; padding: 40px 0;">
+          В этом направлении пока нет доступных классов.
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
